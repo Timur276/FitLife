@@ -3,14 +3,18 @@ WATER_PER_KG = 30
 CONV_LITERS = 1000
 
 
-user_name = input("Введите ваше имя: ")
-user_age = int(input("Введите ваш возраст: "))
+user_name = input("Введите ваше имя: ").title()
+user_age = int(input("Введите ваш возраст (только целые числа): "))
 
 
 def imt_calculation():
     """Функция рассчитывает ИМТ и суточную норму воды."""
-    user_weight = float(input("Введите ваш вес (в кг): "))
-    user_height = float(input("Введите ва рост (в метрах, например 1.75): "))
+    user_weight = float(
+        input("Введите ваш вес (в кг): ").replace(',', '.')
+    )
+    user_height = float(
+        input("Введите ваш рост (в метрах, например 1.75): ").replace(',', '.')
+    )
     # формула расчёта индекса массы тела
     bmi = user_weight / (user_height ** 2)
     water_ml = user_weight * WATER_PER_KG
